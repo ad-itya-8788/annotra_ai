@@ -6,6 +6,14 @@ test('form slugs are normalized for public share URLs', () => {
   assert.equal(slugifyFormTitle('  Café / Contact Form! '), 'cafe-contact-form');
 });
 
+test('form definitions preserve description text and whitespace exactly', () => {
+  const form = { title: 'Contact', fields: [{ id: 'name', label: 'Name', type: 'short' }] };
+  const description = '\n  Welcome 👋\n\n• Bring  a résumé & ID\n• Type <example>\n\n  ';
+  assert.equal(normalizeFormDefinition({ ...form, description }).description, description);
+  assert.equal(normalizeFormDefinition({ ...form, description: ' \n\n ' }).description, ' \n\n ');
+  assert.throws(() => normalizeFormDefinition({ ...form, description: `${'x'.repeat(2000)}\n` }), { status: 400 });
+});
+
 test('form definitions require unique questions and valid choice options', () => {
   assert.throws(() => normalizeFormDefinition({ title: 'Contact', fields: [] }), { status: 400 });
   assert.throws(() => normalizeFormDefinition({ title: 'Contact', fields: [null] }), { status: 400 });

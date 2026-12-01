@@ -384,6 +384,16 @@ margin: 0;
   line-height: 1.65;
 }
 
+.public-form-title > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.public-form-description-trailing-newline::after {
+  /* Give the final blank line a line box, as in the editor's textarea. */
+  content: '\200b';
+}
+
 .public-form-questions {
 display: flex;
   flex-direction: column;

@@ -15,7 +15,7 @@ export function slugifyFormTitle(value) {
 export function normalizeFormDefinition(body) {
   const source = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
   const title = typeof source.title === 'string' ? source.title.trim() : '';
-  const description = typeof source.description === 'string' ? source.description.trim() : '';
+  const description = typeof source.description === 'string' ? source.description : '';
   const slug = slugifyFormTitle(source.slug || title);
   if (!title || title.length > 200) throw Object.assign(new Error('Form title is required and must be 200 characters or fewer.'), { status: 400 });
   if (description.length > 2000) throw Object.assign(new Error('Form description must be 2,000 characters or fewer.'), { status: 400 });

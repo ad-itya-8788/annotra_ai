@@ -363,7 +363,14 @@ export function PublicFormPage({ slug }) {
   return <main className="public-form-shell">
     <form className="public-form-card" onSubmit={submit}>
       <header className="public-form-header"><img src="/img/Annotra AI Circular Tech Badge.png" alt="Annotra AI"/><span>ANNOTRA AI</span></header>
-      <div className="public-form-title"><h1>{form.title}</h1>{form.description && <p>{form.description}</p>}</div>
+      <div className="public-form-title">
+        <h1>{form.title}</h1>
+        {form.description && (
+          <p className={form.description.endsWith('\n') ? 'public-form-description-trailing-newline' : undefined}>
+            {form.description}
+          </p>
+        )}
+      </div>
       {error && <div className="error-banner" role="alert">{error}</div>}
       <div className="public-form-questions">{form.fields.map((field) => <div className="public-form-question" key={field.id}>
         <span id={`${field.id}-label`}>{field.label}{field.required && <i aria-hidden="true"> *</i>}</span>
